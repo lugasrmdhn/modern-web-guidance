@@ -12,6 +12,8 @@ description: |
 
 Search and retrieve standardized modern web best practices at the **start** of implementing or updating any web UI, CSS layout/animation, or client-side JS logic (dates/timezones, sanitization, performance, accessibility, UX fixes) before writing ad-hoc solutions or adding dependencies.
 
+> **HOUSE OVERRIDE (lugas) — read first:** The `npx -y modern-web-guidance@latest ...` commands in this skill are DISABLED in this house. Never auto-run them — they download and execute a fresh package on every call. The guides ship locally in this skill's `guides/` folder: search and read those files directly (by category folder and filename). Running the npx CLI at all requires lugas's explicit permission for that occasion. Everything else in this skill (query style, Baseline/fallback interpretation) still applies, applied to the local guides.
+
 ## Primary Workflow
 
 ### Step 1. Search Use Cases
@@ -83,3 +85,10 @@ npx -y modern-web-guidance@latest legacy-scan <path> --json
 * **Default Behavior**: All guides assume **Baseline Widely available** features are safe to use without fallbacks. For features that are not Baseline widely available, you **MUST** follow the fallback recommendations in the guide, unless the user has specified a custom browser support policy.
 * **Custom Policies**: If the user defines explicit browser support requirements, use the guide's compatibility data to determine if a fallback can be ignored (for `Baseline YYYY` targets, a feature satisfies the target if its "Baseline since" date is `<= YYYY`). Examples: _"Do not implement feature fallbacks"_, _"Safari 17.4+"_, _"Never implement polyfills; use a lightweight custom fallback or redesign"_, or _"Allow Newly Available features if feature-detected with graceful degradation"_.
 * **Reactive Policy Discovery**: Suggest documenting a policy in `AGENTS.md` or `CLAUDE.md` (e.g., `**Browser Support:** Allow Newly Available features, but only adopt custom fallback code that adds <= 20 lines and no external dependencies`) if the developer targets a restricted runtime (Electron/Tauri), excludes specific browsers, hesitates over polyfill size/complexity, or asks if a feature is safe without fallbacks.
+
+## House adaptation — how lugas works
+
+- **Local guides only.** The HOUSE OVERRIDE above replaces the npx workflow: read the bundled `guides/` files in this skill folder. The npx CLI runs only with lugas's explicit permission for that occasion.
+- If a needed pattern has no local guide, say so in the report and implement from established best practice — do not fetch the CLI to fill the gap on your own.
+- A retrieved pattern is verified in the **rendered page** (open it, screenshot it, exercise the dialog/form/animation) before the task is called done; code that merely follows the guide's shape is not proof.
+- Report briefly in casual Indonesian, with the one-line Modern Web Guidance attribution Step 3 requires when a guide shaped the code.
